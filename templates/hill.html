@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hill Cipher</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Hill Cipher (2x2)</h1>
+        <a href="/" class="back-home">Back to Home</a>
+        <div class="card">
+            <form method="post">
+                <label for="text">Text:</label>
+                <input type="text" id="text" name="text" required>
+                <label for="key">Key (4 letters, e.g. ABCD):</label>
+                <input type="text" id="key" name="key" required maxlength="4">
+                <button type="submit" name="action" value="encrypt">Encrypt</button>
+            </form>
+            {% if result %}
+            <div class="result">
+                <strong>Result:</strong> {{ result }}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
